@@ -1,5 +1,9 @@
 # 深圳 R23 训练入口（2026-11-20 K32/K64/RVQ 短窗口FDE版）
 
+2026-12-07新增 **12月联合K256**：使用深圳与统一HM3D联合拟合，分支 `k256-joint`，每步1个运动token，256个运动码字加STOP；三维间距为X至少5cm或Y至少1cm或转角至少1°，全部码字对满足至少一项。原深圳 `k256` 保留为 **11月K256（仅深圳）**，码本和标签未改动。
+新版码本SHA256：`8d648cce0419e52f342b367c63b3fc900aa2c5d4de0729aafdb60a8b6cbd8ce1`；新版索引：`k256-joint/TRAINING_INDEX.json`（HM3D）或 `k256-joint/training_samples/index.json`（深圳）。模型注册动作词表仍为 `<k256_0>`…`<k256_256>`，使用前须核对所选版本的码本SHA，不能混用两版标签含义。
+
+
 根目录：`/cpfs-normal/xuyuan/data-workspace/shenzhen-r23-20261028/encoded/v4-macro-k256`；总目录的 `CURRENT/` 指向当前版本。先读 `DATASETS.json` 和 `TRAINING_CONTRACT.json`。默认 `k64`，可选 `k32`、`rvq` 和原有 `k256`。
 
 深圳与HM3D的质检保留轨迹共用码本，K32/K64/RVQ均为未来5/10步FDE版。 K256 保持深圳既有码本。三种联合分支各 80,475 条轨迹、5,167,420 个节点。

@@ -66,3 +66,17 @@ K64标签由整条离线序列联合搜索生成，不能用单步最近码字�
 全量编码和安装文件哈希校验通过，训练适配器 0、2 worker 样本读取通过；尚未验证策略训练和真机效果。
 
 [质检报告](https://yuaneth.github.io/shenzhen-r23-data-report-20261104/) · [联合编码报告](https://yuaneth.github.io/shenzhen-r23-data-report-20261104/tokenizer.html) · [训练入口](https://yuaneth.github.io/shenzhen-r23-data-report-20261104/training.html)
+
+
+## 2026-12-07 联合K256新增版本
+
+保留11月K256（仅深圳）及原 k256 入口，新增12月联合K256，分支 k256-joint。每步1个运动token、256运动选项加STOP。码本三维间距要求：X差至少5cm，或Y差至少1cm，或最短转角差至少1°；任何码字对至少满足一项。纯直行前进间距仍至少5cm。
+
+新版码本SHA256：`8d648cce0419e52f342b367c63b3fc900aa2c5d4de0729aafdb60a8b6cbd8ce1`。旧11月码本SHA256：`685a9d717360a3ab6776657dd1920fd10efddcce393a94131f58b90c848b9c9d`，旧码本和旧标签保持原样。
+
+| 窗口 | 11月均值 cm | 12月联合均值 cm | 11月P95 cm | 12月联合P95 cm |
+|---|---:|---:|---:|---:|
+| 5步 | 1.68 | 1.66 | 3.97 | 3.96 |
+| 10步 | 3.51 | 2.22 | 9.02 | 5.92 |
+
+以上为全量有效窗口的离线开环重建误差；窗口起点对齐，内部不做GT纠正。HM3D旧码本对照是深圳11月码本的跨数据应用。新索引为 k256-joint/TRAINING_INDEX.json（HM3D）或 k256-joint/training_samples/index.json（深圳）；旧 k256 保留。
